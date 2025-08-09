@@ -1,0 +1,36 @@
+[Unit]
+Description=Bus Data Collector Service
+Documentation=https://github.com/yourusername/bus-watch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=laura
+Group=laura
+WorkingDirectory=/home/laura/bus-watch
+
+# Environment
+Environment="PATH=/home/laura/bus-watch/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="HOME=/home/laura"
+
+# Start command
+ExecStart=/home/laura/bus-watch/run_data_collector.sh
+
+# Stop command
+ExecStop=/bin/bash -c 'kill $(cat /home/laura/bus-watch/collector.pid 2>/dev/null) 2>/dev/null; kill $(cat /home/laura/bus-watch/trip_updates.pid 2>/dev/null) 2>/dev/null'
+
+# Restart policy
+Restart=always
+RestartSec=30
+
+# Logging
+StandardOutput=append:/home/laura/bus-watch/systemd.log
+StandardError=append:/home/laura/bus-watch/systemd.log
+
+# Security
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

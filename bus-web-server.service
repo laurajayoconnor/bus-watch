@@ -1,0 +1,29 @@
+[Unit]
+Description=Bus Tracker Web Server
+Documentation=https://github.com/yourusername/bus-watch
+After=network-online.target bus-data-collector.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=laura
+Group=laura
+WorkingDirectory=/home/laura/bus-watch
+
+# Environment
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="HOME=/home/laura"
+
+# Start command
+ExecStart=/usr/bin/python3 /home/laura/bus-watch/web_server.py
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/home/laura/bus-watch/web_server_systemd.log
+StandardError=append:/home/laura/bus-watch/web_server_systemd.log
+
+[Install]
+WantedBy=multi-user.target

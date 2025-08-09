@@ -1,0 +1,17 @@
+[Unit]
+Description=Bus Watch Data Collector
+After=network.target
+
+[Service]
+Type=simple
+User=laura
+WorkingDirectory=/home/laura/bus-watch
+Environment="PATH=/home/laura/bus-watch/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/laura/bus-watch/venv/bin/python /home/laura/bus-watch/main_scheduled.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/laura/bus-watch/collector.log
+StandardError=append:/home/laura/bus-watch/collector.log
+
+[Install]
+WantedBy=multi-user.target
